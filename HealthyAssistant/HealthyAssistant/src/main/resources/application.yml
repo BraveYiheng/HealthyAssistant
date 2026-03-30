@@ -1,0 +1,57 @@
+# 服务器配置
+server:
+  port: 8080 # 后端服务端口（与Vue前端保持一致的跨域配置）
+  servlet:
+    context-path: /api # 应用访问前缀（所有RESTful接口都加/api前缀）
+
+# 数据库连接配置（MySQL数据库）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/health_assistant?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root # MySQL登录用户名（默认root）
+    password: 123456 # MySQL登录密码（需根据实际环境修改）
+
+  # Redis缓存配置（用于会话存储、数据缓存等）
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3000ms
+
+  # Spring Security默认用户配置（开发测试用）
+  security:
+    user:
+      name: admin
+      password: DevPass123
+
+  # 是否打印启动时的Spring Banner
+  main:
+    banner-mode: off
+
+# JWT 配置（用于前后端分离的身份认证）
+jwt:
+  secret: healthy-assistant-secret-key # JWT签名密钥
+  expiration-ms: 86400000 # token有效期（毫秒），默认1天
+
+# MyBatis-Plus配置（SQL映射和自动CRUD操作配置）
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 自动将数据库下划线字段映射到驼峰式Java属性
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印执行的SQL语句到控制台
+  mapper-locations: classpath:mapper/*.xml # MyBatis映射文件位置（mapper目录下的XML文件）
+  type-aliases-package: com.yiheng.healthyassistant.entity # 实体类所在包路径
+
+# 日志配置
+logging:
+  level:
+    com.yiheng.healthyassistant: info # 项目包日志级别设为info以上
+    org.springframework: warn # Spring框架日志级别
+    com.baomidou.mybatisplus: warn # MyBatis-Plus日志级别
+  pattern:
+    console: "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n" # 控制台日志输出格式
+#API配置
+zhipu:
+  api-key: 53325f94803e45539e22ae5dd3d975b3.XoAl3UaGKlM5kFA5    # 从 bigmodel.cn 复制
+

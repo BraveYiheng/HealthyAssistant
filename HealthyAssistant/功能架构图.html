@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个性化健康生活助手系统 - 架构图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --root-bg: #1e293b;
+  
+  /* User Palette */
+  --u-primary: #2563eb;
+  --u-soft: #eff6ff;
+  /* Admin Palette */
+  --a-primary: #6366f1;
+  --a-soft: #f5f3ff;
+
+  /* Module Colors */
+  --m1: #3b82f6; --m2: #10b981; --m3: #f59e0b; --m4: #ef4444;
+  --m5: #8b5cf6; --m6: #06b6d4; --m7: #475569;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  padding: 40px 20px;
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+.header { text-align: center; margin-bottom: 40px; }
+.header h1 { 
+  font-size: 24px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; 
+  background: linear-gradient(90deg, #1e293b, #334155);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header p { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+
+.meta-info {
+  display: inline-flex; gap: 20px; margin-top: 15px;
+  background: #fff; padding: 6px 24px; border-radius: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border);
+  font-size: 12px; color: var(--text-muted);
+}
+
+/* ── Architecture Tree ── */
+.canvas { max-width: 1200px; margin: 0 auto; position: relative; }
+
+/* Root Node */
+.root-wrapper { display: flex; justify-content: center; margin-bottom: 0; position: relative; z-index: 10; }
+.node-root {
+  background: var(--root-bg); color: #fff;
+  padding: 14px 40px; border-radius: 12px;
+  font-size: 16px; font-weight: 500;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+  transition: transform 0.3s ease;
+}
+.node-root:hover { transform: translateY(-2px); }
+
+/* SVG Connectors */
+#svg-main { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+/* ── Columns ── */
+.main-grid {
+  display: flex; gap: 40px; margin-top: 50px; position: relative; z-index: 5;
+}
+.column { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.column-user { flex: 3; }
+.column-admin { flex: 2; }
+
+/* Role Labels */
+.role-badge {
+  padding: 10px 30px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  color: #fff; margin-bottom: 40px; position: relative; width: fit-content;
+}
+.badge-user { background: var(--u-primary); box-shadow: 0 4px 12px rgba(37,99,235,0.2); }
+.badge-admin { background: var(--a-primary); box-shadow: 0 4px 12px rgba(99,102,241,0.2); }
+
+/* Modules Grid */
+.modules-container { 
+  display: grid; gap: 15px; width: 100%; 
+}
+.column-user .modules-container { grid-template-columns: repeat(4, 1fr); }
+.column-admin .modules-container { grid-template-columns: repeat(2, 1fr); }
+
+/* Card Style */
+.card {
+  background: var(--white); border-radius: 10px; border: 1px solid var(--border);
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.06); }
+
+.card-header {
+  padding: 10px; color: #fff; text-align: center; font-size: 13px; font-weight: 600;
+}
+.card-body { padding: 8px 0; flex: 1; }
+.list-item {
+  padding: 6px 15px; font-size: 11.5px; color: #475569;
+  display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f8fafc;
+}
+.list-item:last-child { border-bottom: none; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+
+/* Card Colors */
+.u-m1 { border-top: 3px solid var(--m1); } .u-m1 .card-header { background: var(--m1); }
+.u-m2 { border-top: 3px solid var(--m2); } .u-m2 .card-header { background: var(--m2); }
+.u-m3 { border-top: 3px solid var(--m3); } .u-m3 .card-header { background: var(--m3); }
+.u-m4 { border-top: 3px solid var(--m4); } .u-m4 .card-header { background: var(--m4); }
+.u-m5 { border-top: 3px solid var(--m5); } .u-m5 .card-header { background: var(--m5); }
+.u-m6 { border-top: 3px solid var(--m6); } .u-m6 .card-header { background: var(--m6); }
+.u-m7 { border-top: 3px solid var(--m7); } .u-m7 .card-header { background: var(--m7); }
+.a-m1 { border-top: 3px solid #475569; } .a-m1 .card-header { background: #475569; }
+.a-m2 { border-top: 3px solid #6366f1; } .a-m2 .card-header { background: #6366f1; }
+.a-m3 { border-top: 3px solid #0f172a; grid-column: span 2; } 
+.a-m3 .card-header { background: #0f172a; }
+.a-m3 .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+
+/* ── Tech Stack Footer ── */
+.tech-footer {
+  max-width: 1200px; margin: 40px auto 0;
+  background: #fff; border-radius: 12px; border: 1px solid var(--border);
+  padding: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.tech-sec { padding: 0 15px; border-right: 1px solid var(--border); }
+.tech-sec:last-child { border-right: none; }
+.tech-label { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 500; }
+.t-fe { background: #eff6ff; color: #1d4ed8; }
+.t-be { background: #f0fdf4; color: #15803d; }
+.t-ai { background: #f5f3ff; color: #6d28d9; }
+.t-db { background: #fff7ed; color: #c2410c; }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>个性化健康生活助手系统 · 功能架构</h1>
+  <p>System Functional Architecture Design</p>
+  <div class="meta-info">
+    <span><strong>学号：</strong>2022184</span>
+    <span><strong>姓名：</strong>梁毅恒</span>
+    <span><strong>年份：</strong>2026</span>
+  </div>
+</div>
+
+<div class="canvas">
+  <svg id="svg-main"></svg>
+
+  <div class="root-wrapper">
+    <div class="node-root" id="node-root">🌿 个性化健康生活助手系统</div>
+  </div>
+
+  <div class="main-grid">
+    
+    <div class="column column-user">
+      <div class="role-badge badge-user" id="role-user">👤 普通用户 (User Role)</div>
+      
+      <div class="modules-container" id="grid-user">
+        <div class="card u-m1"><div class="card-header">健康评估</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>档案录入编辑</div>
+            <div class="list-item"><span class="dot"></span>BMI 计算和目标设定</div>
+            <div class="list-item"><span class="dot"></span>AI 综合评分</div>
+          </div>
+        </div>
+        <div class="card u-m2"><div class="card-header">饮食管理</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>每日饮食记录</div>
+            <div class="list-item"><span class="dot"></span>热量营养分析</div>
+            <div class="list-item"><span class="dot"></span>AI 饮食建议</div>
+          </div>
+        </div>
+        <div class="card u-m3"><div class="card-header">运动管理</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>项目时长记录</div>
+            <div class="list-item"><span class="dot"></span>每日步数统计</div>
+            <div class="list-item"><span class="dot"></span>AI 运动计划</div>
+          </div>
+        </div>
+        <div class="card u-m4"><div class="card-header">睡眠管理</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>睡眠时长记录</div>
+            <div class="list-item"><span class="dot"></span>睡眠质量评估</div>
+            <div class="list-item"><span class="dot"></span>AI 改善建议</div>
+          </div>
+        </div>
+        <div class="card u-m5"><div class="card-header">习惯管理</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>预设习惯</div>
+            <div class="list-item"><span class="dot"></span>自定打卡项</div>
+            <div class="list-item"><span class="dot"></span>连续天数激励</div>
+          </div>
+        </div>
+        <div class="card u-m6"><div class="card-header">数据看板</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>健康指数趋势图</div>
+            <div class="list-item"><span class="dot"></span>睡眠/运动图表</div>
+            <div class="list-item"><span class="dot"></span>打卡热力图</div>
+          </div>
+        </div>
+        <div class="card u-m7"><div class="card-header">智能问答</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>健康知识交互</div>
+            <div class="list-item"><span class="dot"></span>上下文关联AI</div>
+            <div class="list-item"><span class="dot"></span>多轮对话管理</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="column column-admin">
+      <div class="role-badge badge-admin" id="role-admin">🔧 系统管理员 (Admin Role)</div>
+      
+      <div class="modules-container" id="grid-admin">
+        <div class="card a-m1"><div class="card-header">用户管理</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>用户列表查询</div>
+            <div class="list-item"><span class="dot"></span>账号审计禁用</div>
+            <div class="list-item"><span class="dot"></span>重置操作权限</div>
+          </div>
+        </div>
+        <div class="card a-m2"><div class="card-header">系统配置</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>AI Prompt 调优</div>
+            <div class="list-item"><span class="dot"></span>预设库维护</div>
+            <div class="list-item"><span class="dot"></span>系统参数设置</div>
+          </div>
+        </div>
+        <div class="card a-m3"><div class="card-header">数据监控</div>
+          <div class="card-body">
+            <div class="list-item"><span class="dot"></span>API 调用链监控</div>
+            <div class="list-item"><span class="dot"></span>异常登录拦截</div>
+            <div class="list-item"><span class="dot"></span>用户活跃度统计</div>
+            <div class="list-item"><span class="dot"></span>系统性能指标</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="tech-footer">
+  <div class="tech-sec">
+    <div class="tech-label">Frontend Stack</div>
+    <div class="tags">
+      <span class="tag t-fe">Vue 3</span><span class="tag t-fe">Pinia</span><span class="tag t-fe">ECharts</span>
+    </div>
+  </div>
+  <div class="tech-sec">
+    <div class="tech-label">Backend Service</div>
+    <div class="tags">
+      <span class="tag t-be">Spring Boot 3</span><span class="tag t-be">Redis</span><span class="tag t-be">Security</span>
+    </div>
+  </div>
+  <div class="tech-sec">
+    <div class="tech-label">AI Intelligence</div>
+    <div class="tags">
+      <span class="tag t-ai">LLM API</span><span class="tag t-ai">RAG Engine</span><span class="tag t-ai">Prompt Eng.</span>
+    </div>
+  </div>
+  <div class="tech-sec">
+    <div class="tech-label">Infrastructure</div>
+    <div class="tags">
+      <span class="tag t-db">MySQL 8.0</span><span class="tag t-db">JWT</span><span class="tag t-db">Docker</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * 精准绘图引擎
+ */
+function drawConnectors() {
+  const svg = document.getElementById('svg-main');
+  const canvas = document.querySelector('.canvas').getBoundingClientRect();
+  svg.innerHTML = ''; // 清空旧线条
+
+  const root = document.getElementById('node-root').getBoundingClientRect();
+  const roleU = document.getElementById('role-user').getBoundingClientRect();
+  const roleA = document.getElementById('role-admin').getBoundingClientRect();
+
+  const getRelativePos = (rect) => ({
+    x: rect.left + rect.width / 2 - canvas.left,
+    y: rect.top + rect.height / 2 - canvas.top,
+    top: rect.top - canvas.top,
+    bottom: rect.bottom - canvas.bottom,
+    width: rect.width,
+    height: rect.height
+  });
+
+  const rootP = getRelativePos(document.getElementById('node-root').getBoundingClientRect());
+  const roleUP = getRelativePos(document.getElementById('role-user').getBoundingClientRect());
+  const roleAP = getRelativePos(document.getElementById('role-admin').getBoundingClientRect());
+
+  // 1. Root to Role Main Lines
+  const midY = (rootP.y + rootP.height/2 + roleUP.top) / 2 + 5;
+  
+  const path = `
+    M ${rootP.x} ${rootP.y + rootP.height/2} 
+    V ${midY}
+    H ${roleUP.x} V ${roleUP.top}
+    M ${rootP.x} ${midY}
+    H ${roleAP.x} V ${roleAP.top}
+  `;
+  createLine(path, '#94a3b8', 2);
+
+  // 2. Role to Modules Connectors
+  drawModuleLines('grid-user', roleUP, '#2563eb');
+  drawModuleLines('grid-admin', roleAP, '#6366f1');
+
+  function createLine(d, color, width) {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('stroke', color);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke-width', width);
+    p.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(p);
+  }
+
+  function drawModuleLines(gridId, roleP, color) {
+    const cards = document.getElementById(gridId).querySelectorAll('.card');
+    const firstRowCards = [];
+    const gridRect = document.getElementById(gridId).getBoundingClientRect();
+    
+    // 找出第一行的卡片
+    const firstCardTop = cards[0].getBoundingClientRect().top;
+    cards.forEach(card => {
+      if (Math.abs(card.getBoundingClientRect().top - firstCardTop) < 10) {
+        firstRowCards.push(card);
+      }
+    });
+
+    const startY = roleP.top + roleP.height;
+    const busY = startY + 20;
+
+    // 绘制角色到母线的竖线
+    createLine(`M ${roleP.x} ${startY} V ${busY}`, color, 1.5);
+
+    // 绘制母线水平段
+    const firstX = getRelativePos(firstRowCards[0].getBoundingClientRect()).x;
+    const lastX = getRelativePos(firstRowCards[firstRowCards.length-1].getBoundingClientRect()).x;
+    createLine(`M ${firstX} ${busY} H ${lastX}`, color, 1.5);
+
+    // 绘制到各列的支线
+    firstRowCards.forEach(card => {
+      const cardP = getRelativePos(card.getBoundingClientRect());
+      createLine(`M ${cardP.x} ${busY} V ${cardP.top}`, color, 1.5);
+    });
+  }
+}
+
+window.addEventListener('load', drawConnectors);
+window.addEventListener('resize', drawConnectors);
+</script>
+
+</body>
+</html>
